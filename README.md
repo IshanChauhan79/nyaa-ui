@@ -15,7 +15,10 @@ Node 26 (`nvm use`)
 | `npm run lint` | Lint |
 | `npm run build` | Production build in `build/` |
 | `npm run preview` | Serve the production build |
-| `npm run deploy` | Publish to GitHub Pages |
+
+## Deployment
+
+Merging to `master` runs lint, tests and the build, then deploys to GitHub Pages. This needs a one-time setting: Settings > Pages > Source: GitHub Actions.
 
 ## Structure
 
