@@ -1,0 +1,12 @@
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px var(--space-4);
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}

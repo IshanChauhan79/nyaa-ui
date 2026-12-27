@@ -1,70 +1,41 @@
-# Getting Started with Create React App
+# NyaaUi
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React interface for the [Nyaa](https://nyaa.si) RSS feed.
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+Node 26 (`nvm use`)
 
-### `npm start`
+## Scripts
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+| Command | Description |
+|---|---|
+| `npm start` | Development server on http://localhost:3000/nyaa-ui/ |
+| `npm test` | Run tests |
+| `npm run lint` | Lint |
+| `npm run build` | Production build in `build/` |
+| `npm run preview` | Serve the production build |
+| `npm run deploy` | Publish to GitHub Pages |
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Structure
 
-### `npm test`
+```
+src/
+  app/        App shell, providers, routes, store
+  config/     Source URL, preset filters
+  features/   torrents, search, filters
+  pages/      Route pages
+  shared/     Reusable components, styles, utilities
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Filters
 
-### `npm run build`
+Preset filters live in `src/config/filters.js`. Filters created in the app are saved in `localStorage` under `savedFilters`. Both are arrays of the same object, so a saved filter can be pasted into the preset file. Give each one a unique `id`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## RSS URL
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The button next to search copies the `nyaa.si` RSS URL for the current filter, search and category, ready to paste into a torrent client. A filter's minimum seeders is applied only in this app, so the copied feed does not include it.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## CORS
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+`nyaa.si` does not allow cross-origin requests. The dev and preview servers proxy the feed. Static hosting such as GitHub Pages has no proxy, so the feed cannot load there.

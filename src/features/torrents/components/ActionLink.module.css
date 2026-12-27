@@ -1,0 +1,9 @@
+.link {
+  composes: control from "../../../shared/styles/iconControl.module.css";
+}
+
+.primary {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-color: transparent;
+}

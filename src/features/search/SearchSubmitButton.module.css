@@ -1,0 +1,11 @@
+.button {
+  padding: 0 var(--space-4);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--color-accent);
+}
