@@ -1,4 +1,4 @@
-import { NYAA_RSS_URL } from "../../../config/nyaa";
+import { NYAA_PROXY_URL, NYAA_RSS_URL } from "../../../config/nyaa";
 import { buildSearchQuery } from "../../filters/buildSearchQuery";
 import { EMPTY_FILTER } from "../../filters/emptyFilter";
 import { RSS_ENDPOINT } from "./rssEndpoint";
@@ -16,4 +16,5 @@ const withViewParams = (baseUrl, { category, search, filter = EMPTY_FILTER }) =>
 
 export const buildRssUrl = (view) => withViewParams(RSS_ENDPOINT, view);
 
-export const buildPublicRssUrl = (view) => withViewParams(NYAA_RSS_URL, view);
+export const buildPublicRssUrl = (view) =>
+  `${withViewParams(NYAA_PROXY_URL + new URL(NYAA_RSS_URL).search, view)}&magnets`;

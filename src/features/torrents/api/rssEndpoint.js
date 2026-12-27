@@ -1,5 +1,5 @@
-import { NYAA_PROXY_PATH, NYAA_RSS_URL } from "../../../config/nyaa";
+import { NYAA_PROXY_PATH, NYAA_PROXY_URL, NYAA_RSS_URL } from "../../../config/nyaa";
 
-export const RSS_ENDPOINT = import.meta.env.DEV
-  ? NYAA_PROXY_PATH + new URL(NYAA_RSS_URL).search
-  : NYAA_RSS_URL;
+const isLocal = import.meta.env.DEV || ["localhost", "127.0.0.1"].includes(location.hostname);
+
+export const RSS_ENDPOINT = (isLocal ? NYAA_PROXY_PATH : NYAA_PROXY_URL) + new URL(NYAA_RSS_URL).search;
