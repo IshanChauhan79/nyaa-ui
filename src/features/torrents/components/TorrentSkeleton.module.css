@@ -1,0 +1,38 @@
+.card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.badge,
+.title,
+.stats {
+  background: var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.badge {
+  width: 60px;
+  height: 21px;
+}
+
+.title {
+  width: 85%;
+  height: 38px;
+}
+
+.stats {
+  width: 55%;
+  height: 14px;
+  margin-block: 7px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

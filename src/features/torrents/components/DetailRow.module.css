@@ -1,0 +1,14 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.label {
+  width: 5rem;
+  color: var(--color-text-muted);
+}
+
+.value {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,11 @@
+.button {
+  composes: control from "../../../shared/styles/iconControl.module.css";
+}
+
+.button svg {
+  transition: transform 0.2s;
+}
+
+.button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}

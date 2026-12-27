@@ -1,0 +1,17 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-3);
+  color: var(--color-text-muted);
+  background: none;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}

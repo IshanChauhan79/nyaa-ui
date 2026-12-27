@@ -1,0 +1,7 @@
+.status {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: 20vh var(--space-4);
+  text-align: center;
+}
