@@ -37,8 +37,17 @@ Preset filters live in `src/config/filters.js`. Filters created in the app are s
 
 ## RSS URL
 
-The button next to search copies the `nyaa.si` RSS URL for the current filter, search and category, ready to paste into a torrent client. A filter's minimum seeders is applied only in this app, so the copied feed does not include it.
+The button next to search copies the proxy RSS URL for the current filter, search and category, ready to paste into a torrent client. The feed contains magnet links, so the client needs nothing from `nyaa.si`. A filter's minimum seeders is applied only in this app, so the copied feed does not include it.
 
 ## CORS
 
-`nyaa.si` does not allow cross-origin requests. The dev and preview servers proxy the feed. Static hosting such as GitHub Pages has no proxy, so the feed cannot load there.
+`nyaa.si` does not allow cross-origin requests. The dev and preview servers proxy the feed. The deployed site uses the Vercel function in `vercel-proxy/`, at `https://nyaa-rss-proxy.vercel.app/api/rss`.
+
+To deploy the function after changing it:
+
+```bash
+cd vercel-proxy
+npx vercel@latest deploy --prod
+```
+
+Anyone with the URL can read the `nyaa.si` feed through the proxy. Browsers block other websites from using it, but torrent clients and scripts are not restricted.
